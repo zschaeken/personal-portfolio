@@ -482,17 +482,18 @@ main { overflow-x: clip; }
 .project-body h3 { font-size: clamp(1.9rem, 3.2vw, 2.7rem); color: var(--white); margin-bottom: .4rem; }
 .project-tagline { font-size: 1.2rem; line-height: 1.4; color: rgba(255, 255, 255, .92); margin-bottom: 1.1rem; }
 
-/* Korte punten met een geel streepje lezen sneller dan een alinea */
+/* Korte punten met een gele bol lezen sneller dan een alinea.
+   Een bol en geen streepje: een streepje leest als een gedachtestreep. */
 .project-points { display: grid; gap: .45rem; }
 .project-points li { position: relative; padding-left: 1.4rem; color: rgba(255, 255, 255, .8); }
 .project-points li::before {
   content: "";
   position: absolute;
   left: 0;
-  top: .7em;
-  width: .7rem;
-  height: 3px;
-  border-radius: 3px;
+  top: .56em;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
   background: var(--yellow);
 }
 
@@ -548,10 +549,10 @@ main { overflow-x: clip; }
   content: "";
   position: absolute;
   left: 0;
-  top: .7em;
-  width: .75rem;
-  height: 3px;
-  border-radius: 3px;
+  top: .56em;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
   background: var(--green);
 }
 

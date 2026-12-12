@@ -1,0 +1,16 @@
+// Cloudflare Worker die de portfolio serveert op zschaeken.com.
+// Alleen statische bestanden, dus geen script nodig.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    { "pattern": "zschaeken.com", "custom_domain": true },
+    { "pattern": "www.zschaeken.com", "custom_domain": true }
+  ],
+  "workers_dev": false
+}

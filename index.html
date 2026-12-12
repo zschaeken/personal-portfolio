@@ -3,137 +3,355 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zjef Schaeken — Portfolio</title>
+  <title>Zjef Schaeken · Portfolio</title>
+  <meta name="description" content="Portfolio van Zjef Schaeken, laatstejaarsstudent Toegepaste Informatica (AI &amp; Data) aan Thomas More." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/nav.css" />
-  <link rel="stylesheet" href="css/layout.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/home.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- NAV -->
-  <nav>
-    <span class="nav-logo">Zjef <span>Schaeken</span></span>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">Over mij</a></li>
-      <li><a href="projects.html">Projecten / Realisaties</a></li>
-      <li><a href="cv.html">CV</a></li>
-    </ul>
-    <div class="nav-right">
-      <div class="nav-lang">
-        <a href="index.html"    data-lang="nl">NL</a>
-        <span>|</span>
-        <a href="index_en.html" data-lang="en">EN</a>
-      </div>
-      <button class="nav-toggle"><span></span><span></span><span></span></button>
+  <!-- Vormen die op veel plaatsen terugkomen. Eén keer tekenen, daarna hergebruiken met <use>. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Elke golf herhaalt zich binnen 1440 eenheden, zodat de lus naadloos doorloopt -->
+      <path id="wave-a" d="M0 60 C180 110 540 10 720 60 C900 110 1260 10 1440 60 C1620 110 1980 10 2160 60 C2340 110 2700 10 2880 60 V120 H0 Z" />
+      <path id="wave-b" d="M0 70 C360 130 1080 10 1440 70 C1800 130 2520 10 2880 70 V120 H0 Z" />
+      <path id="wave-c" d="M0 80 C120 105 360 55 480 80 C600 105 840 55 960 80 C1080 105 1320 55 1440 80 C1560 105 1800 55 1920 80 C2040 105 2280 55 2400 80 C2520 105 2760 55 2880 80 V120 H0 Z" />
+      <path id="squiggle" d="M2 6 Q12 -4 22 6 T42 6 T62 6 T82 6 T102 6 T118 6" />
+    </defs>
+  </svg>
+
+  <div class="progress" aria-hidden="true"></div>
+
+  <!-- NAVIGATIE -->
+  <nav class="nav" id="nav">
+    <a class="nav-logo" href="#top">Zjef <span>Schaeken</span></a>
+    <!-- Twee knoppen in plaats van één schakelaar: je ziet meteen welke taal actief is -->
+    <div class="lang-switch" role="group" aria-label="Taal / Language">
+      <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
+    <button class="nav-toggle" type="button" aria-label="Menu openen" data-en-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#over" data-en="About">Over mij</a></li>
+      <li><a href="#projecten" data-en="Projects">Projecten</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#traject" data-en="Journey">Traject</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
   </nav>
 
-  <main class="page-content">
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <canvas class="hero-lines" aria-hidden="true"></canvas>
 
-    <!-- HERO -->
-    <section class="hero has-wave fade-up">
-      <img class="wave-green-tl" src="images/wave-green-tl.svg" alt="" />
-      <img class="wave-lines-green-right" src="images/wave-lines-green-right.svg" alt="" />
+    <div class="hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow eyebrow--yellow hero-fade" style="--d:.1s" data-en="Applied Computer Science student, final year · AI &amp; Data">Laatstejaarsstudent Toegepaste Informatica · AI &amp; Data</p>
+        <h1 class="hero-name" aria-label="Zjef Schaeken">
+          <span class="hero-word" data-split aria-hidden="true">Zjef</span>
+          <span class="hero-word hero-word--accent" data-split aria-hidden="true">Schaeken</span>
+        </h1>
+        <p class="hero-sub hero-fade" style="--d:.8s" data-en="I train computer vision models and build data dashboards and full stack web apps.">Ik train computervisiemodellen en bouw datadashboards en fullstack webapps.</p>
+        <div class="hero-btns hero-fade" style="--d:1s">
+          <a href="#projecten" class="btn btn--yellow" data-en="See my work">Bekijk mijn werk</a>
+          <a href="#contact" class="btn btn--ghost">Contact</a>
+        </div>
+      </div>
 
-      <div class="hero-inner">
-        <div>
-          <p class="hero-label">Bachelor Toegepaste Informatica — APPAI</p>
-          <h1 class="hero-name">Zjef<br><span class="hero-name-last">Schaeken</span></h1>
-          <p class="hero-sub">
-            Ik ben Zjef Schaeken, student Toegepaste Informatica aan Thomas More.
-            Mijn interesse ligt bij webontwikkeling, interface design en het logisch
-            uitwerken van digitale oplossingen die technisch sterk en gebruiksvriendelijk zijn.
-          </p>
-          <div class="hero-btns">
-            <a href="about.html" class="btn btn-green">Over mij</a>
-            <a href="projects.html" class="btn btn-white">Projecten / Realisaties</a>
+      <div class="hero-photo hero-fade" style="--d:.4s">
+        <div class="blob blob--back"></div>
+        <div class="blob blob--photo">
+          <img src="images/foto.jpg" alt="Portret van Zjef Schaeken" data-en-alt="Portrait of Zjef Schaeken" width="497" height="502" />
+        </div>
+      </div>
+    </div>
+
+    <div class="wave" style="--wave-color:var(--white)" aria-hidden="true">
+      <svg class="wave-layer wave-layer--1" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-b" /></svg>
+      <svg class="wave-layer wave-layer--2" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-a" /></svg>
+      <svg class="wave-layer wave-layer--3" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-c" /></svg>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- OVER MIJ -->
+    <section class="section about" id="over">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <p class="eyebrow reveal" data-en="About me">Over mij</p>
+            <h2 class="title reveal" data-en="Hi, I'm Zjef">Hallo, ik ben Zjef</h2>
+            <svg class="squiggle reveal" viewBox="0 0 120 12" aria-hidden="true"><use href="#squiggle" /></svg>
+            <p class="statement reveal" data-en="I want to know <mark>why</mark> a model fails, not only <mark>that</mark> it works.">Ik wil weten <mark>waarom</mark> een model faalt, niet alleen <mark>dat</mark> het werkt.</p>
+            <p class="lead reveal" data-en="I train computer vision models, build data dashboards and full stack web apps, and I am learning application security.">Ik train computervisiemodellen, bouw datadashboards en fullstack webapps, en ik leer application security.</p>
+
+            <div class="interests reveal">
+              <p class="interests-label" data-en="Interests">Interesses</p>
+              <ul class="tags">
+                <li data-en="AI and computer vision">AI en computervisie</li>
+                <li>Cybersecurity</li>
+                <li data-en="Building my own web apps">Eigen webapps bouwen</li>
+                <li data-en="Sport and fitness">Sport en fitness</li>
+              </ul>
+            </div>
           </div>
+
+          <dl class="facts reveal">
+            <div><dt data-en="Degree">Opleiding</dt><dd data-en="Bachelor in Applied Computer Science">Bachelor Toegepaste Informatica</dd></div>
+            <div><dt data-en="Track">Richting</dt><dd>AI &amp; Data</dd></div>
+            <div><dt>School</dt><dd>Thomas More</dd></div>
+            <div><dt data-en="Graduation">Afstuderen</dt><dd data-en="2027 (expected)">2027 (verwacht)</dd></div>
+            <div><dt data-en="Location">Locatie</dt><dd data-en="Mol, Belgium">Mol, België</dd></div>
+          </dl>
         </div>
 
-        <div class="hero-photo">
-          <img src="images/foto.jpg" alt="Zjef Schaeken"
-               onerror="this.outerHTML='<div class=\'hero-photo-placeholder\'>Voeg foto.jpg toe aan de map</div>'" />
+        <div class="duo">
+          <article class="duo-card reveal">
+            <h3 data-en="Now: DAF Trucks Westerlo">Nu: DAF Trucks Westerlo</h3>
+            <p data-en="Since May 2026 I work there as a student. I am building a WPF application for production in C#/.NET with SQL Server.">Sinds mei 2026 werk ik er als student. Ik bouw een applicatie in WPF voor de productie, met C#/.NET en SQL Server.</p>
+          </article>
+          <article class="duo-card duo-card--green reveal" style="--d:.1s">
+            <h3 data-en="From February 2027: internship">Vanaf februari 2027: stage</h3>
+            <p data-en="I do my internship in the IT department of DAF Trucks Westerlo.">Mijn stage doe ik op de afdeling IT van DAF Trucks Westerlo.</p>
+          </article>
         </div>
+      </div>
+
+      <div class="wave" style="--wave-color:var(--black)" aria-hidden="true">
+        <svg class="wave-layer wave-layer--1" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-b" /></svg>
+        <svg class="wave-layer wave-layer--2" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-a" /></svg>
+        <svg class="wave-layer wave-layer--3" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-c" /></svg>
       </div>
     </section>
 
-    <!-- INFO BLOKKEN -->
-    <div class="info-row fade-up">
-      <div class="info-block">
-        <div class="info-block-label">Opleiding</div>
-        <div class="info-block-value">Bachelor Computer Science — Thomas More</div>
-      </div>
-      <div class="info-block">
-        <div class="info-block-label">Richting</div>
-        <div class="info-block-value">APPAI</div>
-      </div>
-      <div class="info-block">
-        <div class="info-block-label">Locatie</div>
-        <div class="info-block-value">Mol, België</div>
-      </div>
-    </div>
+    <!-- PROJECTEN: drie projecten, elk een volle rij met beeld en feiten -->
+    <section class="section projects" id="projecten">
+      <div class="container">
+        <p class="eyebrow eyebrow--yellow reveal" data-en="Projects">Projecten</p>
+        <h2 class="title title--light reveal" data-en="What I built">Wat ik bouwde</h2>
+        <svg class="squiggle reveal" viewBox="0 0 120 12" aria-hidden="true"><use href="#squiggle" /></svg>
 
-    <!-- INTRO -->
-    <div style="max-width:1100px; margin:0 auto; padding:0 3rem">
-      <div class="intro-grid">
-        <div class="fade-up">
-          <p class="section-label">Welkom</p>
-          <h2 class="section-title">Hallo, ik ben Zjef</h2>
-          <div class="title-line"></div>
-          <p>
-            Dit e-portfolio geeft een overzicht van mijn opleiding, mijn projecten en de
-            vaardigheden die ik tijdens mijn studie verder heb ontwikkeld. Je vindt hier
-            zowel schoolopdrachten als persoonlijke realisaties die tonen hoe ik werk,
-            leer en mijn kennis stap voor stap uitbreid.
-          </p>
-          <p>
-            Ik combineer technische kennis met een oog voor design en duidelijke structuur.
-            Voor mij is een goede applicatie niet alleen functioneel, maar ook overzichtelijk
-            en prettig in gebruik.
-          </p>
-          <a href="about.html" class="btn btn-green" style="margin-top:1.5rem">Leer mij kennen</a>
+        <div class="project-list">
+
+          <article class="project-card reveal">
+            <div class="project-media"><img src="images/onefold.webp" alt="Startscherm van de Onefold app" data-en-alt="Home screen of the Onefold app" loading="lazy" /></div>
+            <div class="project-body">
+              <p class="project-kind" data-en="Own project · desktop app">Eigen project · app voor desktop</p>
+              <h3>Onefold</h3>
+              <p class="project-tagline" data-en="Your student week in one place.">Je studentenweek op één plek.</p>
+              <ul class="project-points">
+                <li data-en="Combines school calendar, deadlines, student job and other activities">Brengt schoolagenda, deadlines, studentenjob en andere activiteiten samen</li>
+                <li data-en="Available for Windows and Mac">Te downloaden voor Windows en Mac</li>
+              </ul>
+              <ul class="chips"><li>Rust</li><li>Tauri</li><li>Svelte</li></ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://onefold.zschaeken.com" target="_blank" rel="noopener">onefold.zschaeken.com</a>
+                <a class="link-arrow" href="https://github.com/zschaeken/startup-lab" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-media project-media--poster" aria-hidden="true">
+              <svg viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-a" /></svg>
+              <span>Wegwijs</span>
+            </div>
+            <div class="project-body">
+              <p class="project-kind" data-en="Own project · web app">Eigen project · webapp</p>
+              <h3>Wegwijs</h3>
+              <p class="project-tagline" data-en="Short recipes that show how to use AI for your business.">Korte recepten die tonen hoe je AI gebruikt voor je zaak.</p>
+              <ul class="project-points">
+                <li data-en="For Flemish people and SMEs with little digital experience">Voor Vlamingen en kmo's met weinig digitale ervaring</li>
+                <li data-en="AI search box that picks the matching recipe">Zoekvak met AI dat het passende recept kiest</li>
+                <li data-en="Prompt builder: fill in a few fields and copy the prompt">Promptbouwer: velden invullen en de prompt kopiëren</li>
+              </ul>
+              <ul class="chips"><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li><li>Gemini</li></ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://wegwijs.zschaeken.com" target="_blank" rel="noopener">wegwijs.zschaeken.com</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <div class="project-media"><img src="images/frog.jpg" alt="Startscherm van Frog met de populairste titel van de week" data-en-alt="Frog home screen with the most popular title of the week" loading="lazy" /></div>
+            <div class="project-body">
+              <p class="project-kind" data-en="Side project · with a friend">Zijproject · met een vriend</p>
+              <h3>Frog</h3>
+              <p class="project-tagline" data-en="Film and series tracker: a web app and browser extension to track what we watch.">Tracker voor films en series: een webapp en browserextensie om bij te houden wat we kijken.</p>
+              <ul class="project-points">
+                <li data-en="One library for films, shows, anime, manga and books">Eén bibliotheek voor films, series, anime, manga en boeken</li>
+                <li data-en="Calendar that shows when new episodes air">Kalender met wanneer nieuwe afleveringen uitkomen</li>
+                <li data-en="Follow friends and see what they watch">Vrienden volgen en zien wat zij kijken</li>
+              </ul>
+              <ul class="chips"><li>Rust</li><li>SvelteKit</li><li>SQLite</li><li data-en="Browser extension">Browserextensie</li></ul>
+              <div class="project-links">
+                <a class="link-arrow" href="https://couchfrog.com" target="_blank" rel="noopener">couchfrog.com</a>
+                <a class="link-arrow" href="https://github.com/Frog-Movie-Tv/Frog" target="_blank" rel="noopener">GitHub</a>
+              </div>
+            </div>
+          </article>
+
         </div>
+      </div>
 
-        <div class="fade-up delay-2">
-          <p class="section-label">Navigeer</p>
-          <h2 class="section-title">Mijn portfolio</h2>
-          <div class="title-line"></div>
-          <div class="nav-cards-grid" style="grid-template-columns:1fr; margin-top:0">
-            <a href="about.html" class="nav-card">
-              <h3>Over mij</h3>
-              <p>Profiel, motivatie, toekomstplannen, skills en CV</p>
-              <span class="nav-card-arrow">Bekijk →</span>
-            </a>
-            <a href="projects.html" class="nav-card">
-              <h3>Projecten</h3>
-              <p>SKIL2-projecten en persoonlijke realisaties, eerst de sterkste resultaten</p>
-              <span class="nav-card-arrow">Bekijk →</span>
-            </a>
+      <div class="wave" style="--wave-color:var(--gray)" aria-hidden="true">
+        <svg class="wave-layer wave-layer--1" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-b" /></svg>
+        <svg class="wave-layer wave-layer--2" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-a" /></svg>
+        <svg class="wave-layer wave-layer--3" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-c" /></svg>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section skills" id="skills">
+      <div class="container">
+        <p class="eyebrow reveal" data-en="Skill set">Competenties</p>
+        <h2 class="title reveal">Skills</h2>
+        <svg class="squiggle reveal" viewBox="0 0 120 12" aria-hidden="true"><use href="#squiggle" /></svg>
+
+        <div class="skills-grid">
+          <div class="skill-groups">
+            <article class="skill-group reveal">
+              <h3>AI &amp; data</h3>
+              <ul class="tags"><li>Python</li><li>PyTorch / YOLO</li><li>TensorFlow / Keras</li><li>Qlik Sense</li><li>SQL</li></ul>
+            </article>
+            <article class="skill-group reveal" style="--d:.06s">
+              <h3>Web</h3>
+              <ul class="tags"><li>Laravel</li><li>Livewire</li><li>Next.js</li><li>TypeScript</li><li>Supabase</li><li>Tailwind</li></ul>
+            </article>
+            <article class="skill-group reveal" style="--d:.12s">
+              <h3 data-en="Other">Overige</h3>
+              <ul class="tags"><li>C# / .NET (WPF)</li><li>SQL Server</li><li>Java (Spring Boot)</li><li>Git</li><li>Docker</li><li>Burp Suite</li></ul>
+            </article>
+          </div>
+
+          <div class="skills-side">
+            <h3 class="subtitle reveal" data-en="Languages">Talen</h3>
+            <dl class="langs reveal">
+              <div><dt data-en="Dutch">Nederlands</dt><dd data-en="Native">Moedertaal</dd></div>
+              <div><dt data-en="English">Engels</dt><dd data-en="Fluent, spoken and written">Vlot, gesproken en geschreven</dd></div>
+              <div><dt data-en="French">Frans</dt><dd data-en="Basic">Basis</dd></div>
+            </dl>
+
+            <h3 class="subtitle reveal">Soft skills</h3>
+            <ul class="checks reveal">
+              <li data-en="Teamwork in small dev teams">Samenwerken in kleine ontwikkelteams</li>
+              <li data-en="Explaining tech to people without a technical background">Techniek uitleggen aan mensen zonder technische achtergrond</li>
+              <li data-en="Punctual and reliable">Stipt en betrouwbaar</li>
+              <li data-en="Critical about my own results">Kritisch op mijn eigen resultaten</li>
+            </ul>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- FOOTER -->
-    <div class="has-wave section-black" style="padding:3rem; text-align:center; position:relative; overflow:hidden">
-      <img class="wave-orange-br" src="images/wave-orange-br.svg" alt="" />
-      <img class="wave-lines-orange-left" src="images/wave-lines-orange-left.svg" alt="" />
-      <div style="position:relative; z-index:1">
-        <p style="color:#aaa; font-size:0.88rem">
-          &copy; 2026 <strong style="color:white">Zjef Schaeken</strong> — Thomas More APPAI
-        </p>
-        <p style="margin-top:0.5rem; font-size:0.85rem; color:#555">
-          <a href="mailto:schaekenzjef1@outlook.com" style="color:#aaa">schaekenzjef1@outlook.com</a>
-        </p>
+      <div class="wave" style="--wave-color:var(--green)" aria-hidden="true">
+        <svg class="wave-layer wave-layer--1" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-b" /></svg>
+        <svg class="wave-layer wave-layer--2" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-a" /></svg>
+        <svg class="wave-layer wave-layer--3" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-c" /></svg>
       </div>
-    </div>
+    </section>
 
+    <!-- TRAJECT: nieuwste bovenaan. De gele golflijn tekent zichzelf terwijl je scrolt. -->
+    <section class="section journey" id="traject">
+      <div class="container">
+        <p class="eyebrow eyebrow--yellow reveal" data-en="Journey">Traject</p>
+        <h2 class="title title--light reveal" data-en="Education &amp; experience">Opleiding &amp; ervaring</h2>
+        <svg class="squiggle reveal" viewBox="0 0 120 12" aria-hidden="true"><use href="#squiggle" /></svg>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline-line" aria-hidden="true">
+            <svg class="line-ghost" viewBox="0 0 60 1000" preserveAspectRatio="none">
+              <path d="M30 0 C55 40 55 85 30 125 S5 210 30 250 S55 335 30 375 S5 460 30 500 S55 585 30 625 S5 710 30 750 S55 835 30 875 S5 960 30 1000" />
+            </svg>
+            <div class="line-draw">
+              <svg viewBox="0 0 60 1000" preserveAspectRatio="none">
+                <path d="M30 0 C55 40 55 85 30 125 S5 210 30 250 S55 335 30 375 S5 460 30 500 S55 585 30 625 S5 710 30 750 S55 835 30 875 S5 960 30 1000" />
+              </svg>
+            </div>
+          </div>
+
+          <article class="tl-item tl-item--now reveal">
+            <p class="tl-year" data-en="Since May 2026">Sinds mei 2026</p>
+            <div>
+              <p class="tl-tag" data-en="Work">Werk</p>
+              <h3 data-en="DAF Trucks Westerlo · Administrative employee (student)">DAF Trucks Westerlo · Administratief medewerker (student)</h3>
+              <p data-en="I am building a WPF application for production in C#/.NET with SQL Server. Before that I managed the IT hardware inventory in Excel. Via Randstad Inhouse Services.">Ik bouw een applicatie in WPF voor de productie, met C#/.NET en SQL Server. Daarvoor beheerde ik in Excel de inventaris van de hardware van IT. Via Randstad Inhouse Services.</p>
+            </div>
+          </article>
+          <article class="tl-item reveal">
+            <p class="tl-year">2025</p>
+            <div>
+              <p class="tl-tag" data-en="Work">Werk</p>
+              <h3 data-en="Beego · Digital helper">Beego · Digitale helper</h3>
+              <p data-en="Helped people at public locations with their laptops, smartphones and tablets.">Mensen op openbare plaatsen geholpen met hun laptop, smartphone en tablet.</p>
+            </div>
+          </article>
+          <article class="tl-item reveal">
+            <p class="tl-year" data-en="2024 to 2027">2024 tot 2027</p>
+            <div>
+              <p class="tl-tag" data-en="Education">Opleiding</p>
+              <h3 data-en="Bachelor in Applied Computer Science · AI &amp; Data">Bachelor Toegepaste Informatica · AI &amp; Data</h3>
+              <p data-en="Thomas More, degree expected in 2027. Courses this year: Deep Learning, Application Security, Business Intelligence and Data Engineering.">Thomas More, diploma verwacht in 2027. Vakken dit jaar: Deep Learning, Application Security, Business Intelligence en Data Engineering.</p>
+            </div>
+          </article>
+          <article class="tl-item reveal">
+            <p class="tl-year" data-en="2021 to 2024">2021 tot 2024</p>
+            <div>
+              <p class="tl-tag" data-en="Work">Werk</p>
+              <h3 data-en="Van Hoof &amp; Co, Mol · Plumbing and heating assistant">Van Hoof &amp; Co, Mol · Assistent sanitair en verwarming</h3>
+              <p data-en="Cleaned boilers and swept chimneys.">Ketels gereinigd en schoorstenen geveegd.</p>
+            </div>
+          </article>
+          <article class="tl-item reveal">
+            <p class="tl-year" data-en="2017 to 2023">2017 tot 2023</p>
+            <div>
+              <p class="tl-tag" data-en="Education">Opleiding</p>
+              <h3 data-en="Secondary school diploma · IT Management">Diploma secundair onderwijs · Informaticabeheer</h3>
+              <p>Campus Sint-Jan Berchmans, Mol</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="wave" style="--wave-color:var(--yellow)" aria-hidden="true">
+        <svg class="wave-layer wave-layer--1" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-b" /></svg>
+        <svg class="wave-layer wave-layer--2" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-a" /></svg>
+        <svg class="wave-layer wave-layer--3" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-c" /></svg>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container contact-inner">
+        <p class="eyebrow eyebrow--dark reveal">Contact</p>
+        <h2 class="contact-title reveal" data-en="Get in touch">Neem contact op</h2>
+        <p class="contact-sub reveal" data-en="A question or an idea? Feel free to send me an email.">Een vraag of een idee? Stuur me gerust een mail.</p>
+        <a class="contact-mail reveal" href="mailto:schaekenzjef1@outlook.com">schaekenzjef1@outlook.com</a>
+        <div class="contact-btns reveal">
+          <a class="btn btn--dark" href="Curriculum_Vitae_Zjef_Schaeken.pdf" download="Curriculum_Vitae_Zjef_Schaeken.pdf">Download CV</a>
+          <a class="btn btn--outline-dark" href="https://github.com/zschaeken" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="wave" style="--wave-color:var(--black)" aria-hidden="true">
+        <svg class="wave-layer wave-layer--1" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-b" /></svg>
+        <svg class="wave-layer wave-layer--2" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-a" /></svg>
+        <svg class="wave-layer wave-layer--3" viewBox="0 0 2880 120" preserveAspectRatio="none"><use href="#wave-c" /></svg>
+      </div>
+    </section>
   </main>
 
-  <script src="nav.js"></script>
+  <footer class="footer">
+    <p>&copy; 2026 <strong>Zjef Schaeken</strong> · Thomas More, AI &amp; Data</p>
+    <a href="#top" data-en="Back to top">Terug naar boven</a>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

@@ -1,0 +1,22 @@
+# Oude adressen van de site met aparte pagina's. Alles staat nu op één pagina,
+# dus elke oude link gaat naar het juiste stuk van die pagina.
+# 302 en geen 301: een browser onthoudt een 301 voor altijd, een fout zet je dan moeilijk recht.
+
+/about              /#over                    302
+/about.html         /#over                    302
+/projects           /#projecten               302
+/projects.html      /#projecten               302
+/cv                 /#contact                 302
+/cv.html            /#contact                 302
+
+/index_en           /?lang=en                 302
+/index_en.html      /?lang=en                 302
+/about_en           /?lang=en#over            302
+/about_en.html      /?lang=en#over            302
+/projects_en        /?lang=en#projecten       302
+/projects_en.html   /?lang=en#projecten       302
+/cv_en              /?lang=en#contact         302
+/cv_en.html         /?lang=en#contact         302
+
+/CV_Zjef_Schaeken_NL.pdf   /Curriculum_Vitae_Zjef_Schaeken.pdf   302
+/CV_Zjef_Schaeken_EN.pdf   /Curriculum_Vitae_Zjef_Schaeken.pdf   302

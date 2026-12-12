@@ -1,0 +1,9 @@
+# Deze bestanden horen niet online: repo-zaken en de deploy-config zelf
+.git
+.gitignore
+.claude
+.github
+.wrangler
+.assetsignore
+wrangler.jsonc
+README.md
